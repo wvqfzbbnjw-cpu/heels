@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+*.egg-info/
+dist/
+build/
+*.sqlite3
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+dist/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Images (if not needed in repo)
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp
+*.svg
+
+# HTML (keep for reference)
+!pink_christmas_tree.html
+!christmas_tree.html
+!particle_christmas_tree.html
+!christmas_starlight_ballad.html
+!new_year_menu.html
+
+# Custom
+微信图片_*/
+自嘲熊/
+花札/
+圣诞树/
