@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>入门版 - Heels Dance 付费课程</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #fff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .back-link {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 30px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .back-link:hover {
+            background: #f8f9fa;
+            transform: translateX(-5px);
+        }
+
+        .back-link i {
+            color: #667eea;
+        }
+
+        .hero-section {
+            padding: 120px 0 80px;
+            background: linear-gradient(180deg, #fff 0%, #f8f9fa 100%);
+            text-align: center;
+        }
+
+        .hero-section .plan-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #e0e5ec 0%, #c4c9d4 100%);
+            color: #667eea;
+        }
+
+        .hero-section .badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 15px;
+        }
+
+        .hero-section .description {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-section .price {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .hero-section .price .currency {
+            font-size: 2rem;
+            vertical-align: super;
+        }
+
+        .hero-section .price .period {
+            font-size: 1.2rem;
+            color: #888;
+            font-weight: 400;
+        }
+
+        .content-section {
+            padding: 80px 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: #1a1a2e;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #666;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid #e8e8e8;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.1);
+        }
+
+        .feature-card .icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #e0e5ec 0%, #c4c9d4 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            color: #667eea;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .feature-list {
+            background: #fafafa;
+            border-radius: 20px;
+            padding: 50px;
+        }
+
+        .feature-list h3 {
+            font-size: 1.5rem;
+            color: #1a1a2e;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .feature-list ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: #fff;
+            border-radius: 10px;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .feature-list li i {
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+
+        .feature-list li.disabled {
+            color: #bbb;
+        }
+
+        .feature-list li.disabled i {
+            color: #ddd;
+        }
+
+        .subscribe-section {
+            background: linear-gradient(180deg, #f8f9fa 0%, #fff 100%);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .subscribe-section h2 {
+            font-size: 2.5rem;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+        }
+
+        .subscribe-section p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        .subscribe-btn {
+            display: inline-block;
+            padding: 20px 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .subscribe-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .guarantee {
+            padding: 60px 0;
+            text-align: center;
+            background: #fff;
+        }
+
+        .guarantee .icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e0e5ec 0%, #c4c9d4 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: #667eea;
+        }
+
+        .guarantee h3 {
+            font-size: 1.5rem;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+
+        .guarantee p {
+            color: #666;
+        }
+
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+
+        footer p {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .features-grid,
+            .feature-list ul {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-section .price {
+                font-size: 3rem;
+            }
+
+            .back-link {
+                top: 15px;
+                left: 15px;
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="pricing.html" class="back-link">
+        <i class="fas fa-arrow-left"></i>
+        返回选择方案
+    </a>
+
+    <section class="hero-section">
+        <div class="plan-icon">
+            <i class="fas fa-shoe-prints"></i>
+        </div>
+        <span class="badge">入门首选</span>
+        <h1>入门版</h1>
+        <p class="description">适合初学者，从零开始学习高跟鞋舞蹈，掌握基础舞步和技巧</p>
+        <div class="price">
+            <span class="currency">¥</span>199<span class="period">/ 月</span>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>课程亮点</h2>
+                <p>专业导师指导，系统化学习路径</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h3>系统化课程体系</h3>
+                    <p>从基础到进阶，循序渐进的学习路径，包含20+节精心设计的课程</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>高清教学视频</h3>
+                    <p>每个动作都有详细讲解和示范，支持反复观看学习</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>学员交流社群</h3>
+                    <p>加入学员群，与其他舞者交流心得，共同进步</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>随时随地学习</h3>
+                    <p>课程录像长期有效，支持手机、平板、电脑多端学习</p>
+                </div>
+            </div>
+
+            <div class="feature-list">
+                <h3>详细功能清单</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> 基础高跟鞋舞蹈课程</li>
+                    <li><i class="fas fa-check"></i> 每周2节直播课程</li>
+                    <li><i class="fas fa-check"></i> 课程录像回放</li>
+                    <li><i class="fas fa-check"></i> 学员交流群</li>
+                    <li class="disabled"><i class="fas fa-times"></i> 一对一指导</li>
+                    <li class="disabled"><i class="fas fa-times"></i> 专属舞蹈编排</li>
+                    <li class="disabled"><i class="fas fa-times"></i> 线下活动优先</li>
+                    <li class="disabled"><i class="fas fa-times"></i> VIP专属社群</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="subscribe-section">
+        <div class="container">
+            <h2>开启您的舞蹈之旅</h2>
+            <p>现在订阅，立即开始学习高跟鞋舞蹈</p>
+            <button class="subscribe-btn" onclick="alert('订阅功能开发中，敬请期待！');">
+                立即订阅 - ¥199/月
+            </button>
+        </div>
+    </section>
+
+    <section class="guarantee">
+        <div class="container">
+            <div class="icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>7天无理由退款</h3>
+            <p>对课程不满意？7天内可以无条件申请全额退款</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Heels舞蹈博主. 保留所有权利。</p>
+        </div>
+    </footer>
+</body>
+</html>
