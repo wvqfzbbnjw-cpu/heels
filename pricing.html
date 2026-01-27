@@ -14,10 +14,11 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background-color: #fff;
-            color: #333;
+            background: linear-gradient(135deg, #e6f0ff 0%, #f0e6ff 100%);
+            color: #2c3e50;
             line-height: 1.6;
             min-height: 100vh;
+            overflow-x: hidden;
         }
 
         .container {
@@ -28,95 +29,94 @@
 
         header {
             text-align: center;
-            padding: 80px 0 60px;
-            background: linear-gradient(180deg, #fff 0%, #f8f9fa 100%);
+            padding: 60px 0 40px;
+            background: linear-gradient(135deg, #e6f0ff 0%, #f0e6ff 100%);
+            position: relative;
         }
 
         header h1 {
-            font-size: 3rem;
+            font-size: 2.5rem;
             font-weight: 700;
-            color: #1a1a2e;
+            color: #2c3e50;
             margin-bottom: 20px;
-            letter-spacing: -1px;
+            letter-spacing: 1px;
         }
 
         header p {
-            font-size: 1.2rem;
-            color: #666;
-            max-width: 600px;
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            max-width: 700px;
             margin: 0 auto;
         }
 
         .pricing-section {
-            padding: 60px 0 100px;
-            background: #fff;
-        }
-
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .pricing-card {
-            background: #fff;
-            border-radius: 20px;
-            padding: 50px 40px;
+            padding: 60px 0 80px;
+            background: linear-gradient(135deg, #e6f0ff 0%, #f0e6ff 100%);
             position: relative;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            border: 1px solid #e8e8e8;
-            overflow: hidden;
         }
 
-        .pricing-card::before {
+        .pricing-section::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #667eea, #764ba2);
-            opacity: 0;
-            transition: opacity 0.3s ease;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(100, 149, 237, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(147, 112, 219, 0.05) 0%, transparent 50%);
+            pointer-events: none;
         }
 
-        .pricing-card:hover::before {
-            opacity: 1;
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 40px 30px;
+            position: relative;
+            transition: all 0.3s ease;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
         }
 
         .pricing-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 25px 50px -12px rgba(102, 126, 234, 0.15);
-            border-color: transparent;
+            transform: translateY(-8px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            border-color: #d0d0d0;
         }
 
         .pricing-card.featured {
-            border: 2px solid #667eea;
-            transform: scale(1.05);
-        }
-
-        .pricing-card.featured::before {
-            opacity: 1;
+            transform: scale(1.02);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+            border: 1px solid #6495ed;
         }
 
         .pricing-card.featured:hover {
-            transform: scale(1.05) translateY(-10px);
+            transform: scale(1.02) translateY(-8px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
         }
 
         .popular-badge {
             position: absolute;
-            top: 20px;
-            right: 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #fff;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #6495ed 0%, #9370db 100%);
+            color: #ffffff;
             padding: 6px 16px;
             border-radius: 20px;
             font-size: 0.75rem;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(100, 149, 237, 0.3);
         }
 
         .plan-icon {
@@ -126,72 +126,90 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             font-size: 1.8rem;
+            position: relative;
+            z-index: 1;
         }
 
         .starter .plan-icon {
-            background: linear-gradient(135deg, #e0e5ec 0%, #c4c9d4 100%);
-            color: #667eea;
+            background: linear-gradient(135deg, #e6f0ff 0%, #f0e6ff 100%);
+            color: #6495ed;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 8px rgba(100, 149, 237, 0.2);
         }
 
         .professional .plan-icon {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #fff;
+            background: linear-gradient(135deg, #f0e6ff 0%, #e6f0ff 100%);
+            color: #9370db;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 8px rgba(147, 112, 219, 0.2);
         }
 
         .enterprise .plan-icon {
-            background: linear-gradient(135deg, #e0e5ec 0%, #c4c9d4 100%);
-            color: #764ba2;
+            background: linear-gradient(135deg, #e6f0ff 0%, #f0e6ff 100%);
+            color: #6495ed;
+            border: 1px solid #e0e0e0;
+            box-shadow: 
+                0 2px 8px rgba(100, 149, 237, 0.2),
+                0 4px 16px rgba(147, 112, 219, 0.1);
         }
 
         .plan-name {
             font-size: 1.5rem;
             font-weight: 700;
-            color: #1a1a2e;
+            color: #2c3e50;
             margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
         }
 
         .plan-description {
-            color: #888;
+            color: #7f8c8d;
             font-size: 0.95rem;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
         }
 
         .plan-price {
             margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
         }
 
         .price-amount {
-            font-size: 3.5rem;
+            font-size: 3rem;
             font-weight: 700;
-            color: #1a1a2e;
-            letter-spacing: -2px;
+            color: #6495ed;
+            letter-spacing: -1px;
         }
 
         .price-currency {
             font-size: 1.5rem;
             vertical-align: super;
-            color: #888;
+            color: #9370db;
         }
 
         .price-period {
             font-size: 1rem;
-            color: #888;
+            color: #95a5a6;
         }
 
         .plan-features {
             list-style: none;
-            margin-bottom: 40px;
+            margin-bottom: 35px;
+            position: relative;
+            z-index: 1;
         }
 
         .plan-features li {
             padding: 12px 0;
-            color: #555;
-            font-size: 0.95rem;
+            color: #5a6c7d;
+            font-size: 0.9rem;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             border-bottom: 1px solid #f0f0f0;
         }
 
@@ -200,59 +218,83 @@
         }
 
         .plan-features li i {
-            color: #667eea;
+            color: #6495ed;
             font-size: 1rem;
-            width: 20px;
+            width: 18px;
         }
 
         .plan-features li.disabled {
-            color: #bbb;
+            color: #bdc3c7;
         }
 
         .plan-features li.disabled i {
-            color: #ddd;
+            color: #95a5a6;
         }
 
         .plan-button {
             width: 100%;
-            padding: 16px 32px;
+            padding: 15px 30px;
             border-radius: 12px;
             font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
-            border: 2px solid #667eea;
+            border: 1px solid #6495ed;
             background: transparent;
-            color: #667eea;
+            color: #6495ed;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
         }
 
         .plan-button:hover {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #fff;
+            background: linear-gradient(135deg, #6495ed 0%, #9370db 100%);
+            color: #ffffff;
             border-color: transparent;
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 4px 16px rgba(100, 149, 237, 0.4);
+            transform: translateY(-2px);
         }
 
         .plan-button.primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #fff;
+            background: linear-gradient(135deg, #6495ed 0%, #9370db 100%);
+            color: #ffffff;
             border-color: transparent;
+            box-shadow: 0 4px 12px rgba(100, 149, 237, 0.3);
         }
 
         .plan-button.primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 6px 20px rgba(100, 149, 237, 0.5);
         }
 
         .faq-section {
             padding: 80px 0;
-            background: #f8f9fa;
+            background: linear-gradient(135deg, #f0e6ff 0%, #e6f0ff 100%);
+            position: relative;
+        }
+
+        .faq-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(100, 149, 237, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(147, 112, 219, 0.05) 0%, transparent 50%);
+            pointer-events: none;
         }
 
         .faq-section h2 {
             text-align: center;
             font-size: 2rem;
-            color: #1a1a2e;
+            color: #2c3e50;
             margin-bottom: 50px;
         }
 
@@ -265,21 +307,23 @@
         }
 
         .faq-item {
-            background: #fff;
+            background: #ffffff;
             border-radius: 12px;
             padding: 30px;
-            border: 1px solid #e8e8e8;
+            border: 1px solid #e0e0e0;
             transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
         }
 
         .faq-item:hover {
-            border-color: #667eea;
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.08);
+            border-color: #6495ed;
+            box-shadow: 0 4px 16px rgba(100, 149, 237, 0.15);
+            transform: translateY(-3px);
         }
 
         .faq-item h3 {
             font-size: 1.1rem;
-            color: #1a1a2e;
+            color: #2c3e50;
             margin-bottom: 12px;
             display: flex;
             align-items: center;
@@ -287,19 +331,19 @@
         }
 
         .faq-item h3 i {
-            color: #667eea;
+            color: #6495ed;
         }
 
         .faq-item p {
-            color: #666;
-            font-size: 0.95rem;
+            color: #7f8c8d;
+            font-size: 0.9rem;
             line-height: 1.7;
         }
 
         .guarantee-section {
             padding: 80px 0;
             text-align: center;
-            background: #fff;
+            background: linear-gradient(135deg, #e6f0ff 0%, #f0e6ff 100%);
         }
 
         .guarantee-content {
@@ -311,35 +355,38 @@
             width: 80px;
             height: 80px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #e0e5ec 0%, #c4c9d4 100%);
+            background: linear-gradient(135deg, #6495ed 0%, #9370db 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 30px;
             font-size: 2rem;
-            color: #667eea;
+            color: #ffffff;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 4px 16px rgba(100, 149, 237, 0.3);
         }
 
         .guarantee-section h2 {
             font-size: 1.8rem;
-            color: #1a1a2e;
+            color: #2c3e50;
             margin-bottom: 20px;
         }
 
         .guarantee-section p {
-            color: #666;
-            font-size: 1.1rem;
+            color: #7f8c8d;
+            font-size: 1rem;
             line-height: 1.8;
         }
 
         footer {
             padding: 40px 0;
             text-align: center;
-            border-top: 1px solid #eee;
+            border-top: 1px solid #e0e0e0;
+            background: #ffffff;
         }
 
         footer p {
-            color: #999;
+            color: #95a5a6;
             font-size: 0.9rem;
         }
 
@@ -349,31 +396,18 @@
                 max-width: 450px;
             }
 
-            .pricing-card.featured {
-                transform: none;
-                order: -1;
-            }
-
-            .pricing-card.featured:hover {
-                transform: translateY(-10px);
-            }
-
             .faq-grid {
                 grid-template-columns: 1fr;
-            }
-
-            header h1 {
-                font-size: 2.2rem;
             }
         }
 
         @media (max-width: 576px) {
             header {
-                padding: 60px 0 40px;
+                padding: 80px 0 60px;
             }
 
             header h1 {
-                font-size: 1.8rem;
+                font-size: 2.5rem;
             }
 
             .pricing-card {
@@ -381,52 +415,99 @@
             }
 
             .price-amount {
-                font-size: 2.8rem;
+                font-size: 3rem;
             }
         }
 
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
+        @keyframes neonPulse {
+            0%, 100% {
+                text-shadow: 
+                    0 0 10px #00ffff,
+                    0 0 20px #00ffff,
+                    0 0 40px #00ffff,
+                    0 0 80px #00ffff;
             }
-            to {
+            50% {
+                text-shadow: 
+                    0 0 20px #00ffff,
+                    0 0 40px #00ffff,
+                    0 0 80px #00ffff,
+                    0 0 120px #00ffff;
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) rotate(45deg);
+            }
+        }
+
+        @keyframes badgePulse {
+            0%, 100% {
+                box-shadow: 
+                    0 0 20px rgba(0, 255, 255, 0.5),
+                    0 0 40px rgba(255, 0, 255, 0.3);
+            }
+            50% {
+                box-shadow: 
+                    0 0 30px rgba(0, 255, 255, 0.7),
+                    0 0 60px rgba(255, 0, 255, 0.5);
+            }
+        }
+
+        .neon-trail {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            background: radial-gradient(circle, rgba(100, 149, 237, 0.6) 0%, transparent 70%);
+            box-shadow: 0 0 15px rgba(100, 149, 237, 0.4);
+            animation: trailFade 0.5s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% {
                 opacity: 1;
-                transform: translateY(0);
+                transform: scale(1);
             }
-        }
-
-        .pricing-card {
-            animation: fadeInUp 0.6s ease-out forwards;
-        }
-
-        .pricing-card:nth-child(1) {
-            animation-delay: 0.1s;
-        }
-
-        .pricing-card:nth-child(2) {
-            animation-delay: 0.2s;
-        }
-
-        .pricing-card:nth-child(3) {
-            animation-delay: 0.3s;
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
         }
 
         .glow-effect {
             position: relative;
         }
 
-        .glow-effect::after {
+        .glow-effect::before {
             content: '';
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 200px;
-            height: 200px;
-            background: radial-gradient(circle, rgba(102, 126, 234, 0.08) 0%, transparent 70%);
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(100, 149, 237, 0.08) 0%, transparent 70%);
             pointer-events: none;
             z-index: -1;
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                opacity: 0.3;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: translate(-50%, -50%) scale(1.1);
+            }
         }
     </style>
 </head>
@@ -555,5 +636,56 @@
             <p>&copy; 2025 Heels舞蹈博主. 保留所有权利。</p>
         </div>
     </footer>
+
+    <script>
+        let lastX = 0;
+        let lastY = 0;
+        let trailCount = 0;
+        const maxTrails = 15;
+
+        document.addEventListener('mousemove', function(e) {
+            const currentX = e.clientX;
+            const currentY = e.clientY;
+            
+            const distance = Math.sqrt(Math.pow(currentX - lastX, 2) + Math.pow(currentY - lastY, 2));
+            
+            if (distance > 5) {
+                createNeonTrail(currentX, currentY);
+                lastX = currentX;
+                lastY = currentY;
+            }
+        });
+
+        function createNeonTrail(x, y) {
+            const trail = document.createElement('div');
+            trail.className = 'neon-trail';
+            trail.style.left = x - 7.5 + 'px';
+            trail.style.top = y - 7.5 + 'px';
+            
+            const colors = [
+                'rgba(100, 149, 237, 0.6)',
+                'rgba(147, 112, 219, 0.6)',
+                'rgba(100, 149, 237, 0.8)'
+            ];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            trail.style.background = `radial-gradient(circle, ${randomColor} 0%, transparent 70%)`;
+            trail.style.boxShadow = `0 0 15px ${randomColor}`;
+            
+            document.body.appendChild(trail);
+            
+            setTimeout(() => {
+                trail.remove();
+            }, 500);
+
+            trailCount++;
+            if (trailCount > maxTrails) {
+                const oldTrails = document.querySelectorAll('.neon-trail');
+                if (oldTrails.length > maxTrails) {
+                    oldTrails[0].remove();
+                }
+                trailCount = oldTrails.length;
+            }
+        }
+    </script>
 </body>
 </html>
